@@ -4,50 +4,42 @@ import Footer from "@/components/Footer";
 import WaveDivider from "@/components/WaveDivider";
 import ButtonLink from "@/components/ButtonLink";
 import PhotoCarousel from "@/components/PhotoCarousel";
-import { FaBirthdayCake, FaChild, FaInstagram } from "react-icons/fa";
+import { contact } from "@/data/contact";
+import { FaBirthdayCake, FaChild, FaInstagram, FaPhone } from "react-icons/fa";
 import { GiPartyPopper } from "react-icons/gi";
 
 const features = [
   {
     Icon: FaBirthdayCake,
     title: "Dečiji rođendani",
-    description: "Paketi koji se prilagođavaju vašoj proslavi.",
+    description: "Rođendanski paketi prilagođeni uzrastu i željama slavljenika.",
   },
   {
     Icon: FaChild,
-    title: "Dečija igraonica",
-    description: "Mesto za istraživanje, kretanje i zabavu.",
+    title: "Prostor za igru i druženje",
+    description: "Prostor sa društvenim igrama i aktivnostima za starije klince.",
   },
   {
     Icon: GiPartyPopper,
-    title: "Tematske zabave",
-    description:
-      "Pogledajte kako se deca zabavljaju na našim tematskim žurkama.",
+    title: "Tematske žurke",
+    description: "Proslave sa temom koju slavljenik sam izabere.",
   },
   {
     Icon: FaInstagram,
-    title: "Nezaboravne uspomene",
-    description: "Lepi trenuci za decu, roditelje i prijatelje.",
+    title: "Opušteno za roditelje",
+    description:
+      "Deca se zabavljaju sa društvom, dok roditelji mogu mirno da sede.",
   },
 ];
 
-const homeThemes = {
-  peach: {
-    section: "#F3EAE5",
-    accent: "#D89681",
-    accentDark: "#C7836E",
-    heroAccent: "#E6A18C",
-  },
-  sage: {
-    section: "#E5ECE8",
-    accent: "#314653",
-    accentDark: "#314653",
-    heroAccent: "#F2D66D",
-  },
+const theme = {
+  section: "#F3EAE5",
+  accent: "#D89681",
+  accentDark: "#C7836E",
+  heroAccent: "#E6A18C",
 };
 
-export default function HomeClient({ colorTheme = "peach" }) {
-  const theme = homeThemes[colorTheme] ?? homeThemes.peach;
+export default function HomeClient() {
 
   return (
     <main
@@ -78,34 +70,39 @@ export default function HomeClient({ colorTheme = "peach" }) {
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#314653]/85 via-[#314653]/50 to-[#314653]/15"
+          className="absolute inset-0 bg-gradient-to-r from-[#314653]/65 via-[#314653]/30 to-transparent"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
           <div className="max-w-2xl">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--home-hero-accent)] sm:text-base">
-              Dobro došli u Igraonicu Kofer
+              Igraonica Kofer, Novi Sad
             </p>
 
             <h1
               id="hero-title"
               className="text-2xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl"
             >
-              Dečija igraonica Kofer – mesto za nezaboravne rođendane
+              Prostor za rođendane i druženje dece 6+
             </h1>
 
             <p className="mt-3 max-w-xl text-sm leading-6 text-white/90 sm:mt-4 sm:text-lg sm:leading-7">
-              Prostor za dečije rođendane, igru, druženje i proslave koje se
-              pamte.
+              Za klince koji su prerasli klasične igraonice, a žele dobru
+              rođendansku žurku sa ekipom.
             </p>
 
-            <ButtonLink
-              href="/Kontakt"
-              tone={colorTheme}
-              className="mt-5 sm:mt-7"
-            >
-              Zakažite proslavu
-            </ButtonLink>
+            <div className="mt-5 flex flex-wrap items-center gap-3.5 sm:mt-7">
+              <ButtonLink href="/Kontakt" tone="peach">
+                Zakažite proslavu
+              </ButtonLink>
+              <a
+                href={contact.mobileHref}
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-white/95 px-7 py-3 text-base font-semibold text-[#314653] shadow-xs transition-all duration-200 hover:bg-white active:scale-[0.98]"
+              >
+                <FaPhone aria-hidden="true" className="text-xs text-[#C7836E]" />
+                <span>{contact.mobileDisplay}</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -127,11 +124,11 @@ export default function HomeClient({ colorTheme = "peach" }) {
               id="kofer-features-title"
               className="text-2xl font-bold text-[#314653] sm:text-4xl"
             >
-              Sve za bezbrižnu proslavu dečijeg rođendana
+              Sve za bezbrižnu proslavu rođendana
             </h2>
 
             <p className="mt-3 text-base text-[#666666] sm:text-lg">
-              Pažljivo osmišljen prostor i sadržaj za poseban dan vaše dece.
+              Prostor i sadržaj prilagođeni slavljeniku i njegovoj ekipi.
             </p>
           </div>
 
@@ -180,13 +177,7 @@ export default function HomeClient({ colorTheme = "peach" }) {
           </div>
 
           <div>
-            <p
-              className={`text-sm font-bold uppercase tracking-[0.16em] text-[var(--home-accent-dark)] ${
-                colorTheme === "sage" ?
-                  "inline-flex rounded-full bg-[#F2D66D] px-3 py-1"
-                : ""
-              }`}
-            >
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--home-accent-dark)]">
               Upoznajte nas
             </p>
 
@@ -194,22 +185,21 @@ export default function HomeClient({ colorTheme = "peach" }) {
               id="kofer-about-title"
               className="mt-3 text-3xl font-bold leading-tight text-[#314653] sm:text-4xl lg:text-5xl"
             >
-              Kofer je mesto za igru, druženje i dečije slavlje
+              Kad prerasteš Igralište, spakuješ Kofer
             </h2>
 
             <p className="mt-5 text-base leading-7 text-[#666666] sm:text-lg sm:leading-8">
-              U igraonici Kofer verujemo da su najlepši trenuci oni koje
-              provodimo zajedno. Zato smo stvorili prostor u kojem deca mogu
-              slobodno da se igraju, istražuju i uživaju, dok roditelji
-              bezbrižno proslavljaju posebne trenutke sa svojim najmilijima.
+              Kofer je nastao iz želje da našim drugarima, koji su godinama
+              slavili rođendane u Igralištu, stvorimo mesto gde će nastaviti da
+              se okupljaju i slave sada kada su ga prerasli.
             </p>
 
             <p className="mt-4 text-base leading-7 text-[#666666] sm:text-lg sm:leading-8">
-              Bilo da planirate dečiji rođendan ili neko drugo posebno slavlje,
-              tu smo da vam pomognemo da svaki detalj bude deo lepe uspomene.
+              Zadržali smo opuštenu atmosferu za roditelje, a prostor i sadržaj
+              prilagodili starijoj ekipi.
             </p>
 
-            <ButtonLink href="/O_koferu" tone={colorTheme} className="mt-7">
+            <ButtonLink href="/O_koferu" tone="peach" className="mt-7">
               Više o nama
             </ButtonLink>
           </div>
@@ -218,13 +208,13 @@ export default function HomeClient({ colorTheme = "peach" }) {
 
       {/* Wave transition to gallery */}
       <div className="relative h-[45px] bg-[var(--home-section)] sm:h-[70px] lg:h-[90px]">
-        <WaveDivider fill="#ffffff" />
+        <WaveDivider fill="#f8f8f8" />
       </div>
 
       {/* Gallery section */}
       <section
         aria-labelledby="kofer-gallery-title"
-        className="bg-white px-5 py-14 sm:px-6 sm:py-20"
+        className="bg-background-secondary px-5 py-14 sm:px-6 sm:py-20"
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
@@ -236,21 +226,27 @@ export default function HomeClient({ colorTheme = "peach" }) {
               id="kofer-gallery-title"
               className="text-2xl font-bold text-[#314653] sm:text-4xl"
             >
-              Pogledajte našu igraonicu i proslave
+              Pogledajte naš prostor i atmosferu sa proslava
             </h2>
 
             <p className="mt-3 text-base leading-7 text-[#666666] sm:text-lg">
-              Pogledajte trenutke igre, druženja i dečijih rođendana iz naše
-              igraonice.
+              Fotografije prostora i rođendanskih žurki iz naše igraonice u
+              Novom Sadu.
             </p>
           </div>
 
           <PhotoCarousel />
+
+          <div className="mt-10 text-center">
+            <ButtonLink href="/Galerija" tone="peach">
+              Pogledajte celu galeriju →
+            </ButtonLink>
+          </div>
         </div>
       </section>
 
       {/* Wave transition below gallery */}
-      <div className="relative h-[45px] bg-white sm:h-[70px] lg:h-[90px]">
+      <div className="relative h-[45px] bg-background-secondary sm:h-[70px] lg:h-[90px]">
         <WaveDivider fill={theme.section} />
       </div>
 
@@ -261,22 +257,21 @@ export default function HomeClient({ colorTheme = "peach" }) {
       >
         <div className="mx-auto max-w-2xl">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--home-accent)]">
-            Vaša proslava počinje ovde
+            Rezervacija termina
           </p>
 
           <h2
             id="kofer-contact-title"
             className="mt-3 text-3xl font-bold text-[#314653] sm:text-4xl"
           >
-            Spremni za sledeću avanturu?
+            Planirate rođendan?
           </h2>
 
           <p className="mt-3 text-base leading-7 text-[#666666] sm:text-lg">
-            Javite nam se i zajedno ćemo pronaći najbolju opciju za vaš poseban
-            dan.
+            Javite nam se da proverimo slobodne termine i dogovorimo detalje.
           </p>
 
-          <ButtonLink href="/Kontakt" tone={colorTheme} className="mt-6">
+          <ButtonLink href="/Kontakt" tone="peach" className="mt-6">
             Zakažite proslavu
           </ButtonLink>
         </div>

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Kontakt | Igraonica Kofer – Dečiji rođendani",
+  title: "Kontakt",
   description:
     "Kontaktirajte igraonicu Kofer za informacije o dečijim rođendanima, paketima i slobodnim terminima. Pozovite nas ili nam pišite.",
   alternates: {
@@ -18,9 +18,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ButtonLink from "@/components/ButtonLink";
 import WaveDivider from "@/components/WaveDivider";
-
-const phoneNumber = "+381695547039";
-const emailAddress = "igralistenovisad@gmail.com";
+import { contact } from "@/data/contact";
 
 const contactOptions = [
   {
@@ -28,9 +26,9 @@ const contactOptions = [
     title: "Pozovite igraonicu Kofer",
     description:
       "Pozovite nas za informacije o slobodnim terminima, cenama, paketima i organizaciji dečijih rođendana.",
-    href: `tel:${phoneNumber}`,
+    href: contact.mobileHref,
     label: "Pozovite Igraonicu Kofer",
-    action: "Pozovite sada",
+    action: contact.mobileDisplay,
     iconBg: "bg-[#F8E0D6]",
     iconColor: "text-[#C8755B]",
   },
@@ -39,7 +37,7 @@ const contactOptions = [
     title: "Kontakt putem Vibera",
     description:
       "Pošaljite nam poruku putem Vibera i dogovorite sve detalje organizacije rođendanske proslave.",
-    href: `viber://chat?number=${encodeURIComponent(phoneNumber)}`,
+    href: contact.viberHref,
     label: "Pišite nam putem Vibera",
     action: "Pošaljite poruku",
     iconBg: "bg-[#E8DFF3]",
@@ -50,7 +48,7 @@ const contactOptions = [
     title: "Igraonica Kofer na Instagramu",
     description:
       "Pogledajte fotografije dečijih rođendana, naše igraonice i pronađite inspiraciju za svoju proslavu.",
-    href: "https://www.instagram.com/kofer.rodjendani/",
+    href: contact.instagramUrl,
     label: "Posetite Instagram profil Igraonice Kofer",
     action: "Posetite profil",
     external: true,
@@ -62,7 +60,7 @@ const contactOptions = [
     title: "Pošaljite nam email",
     description:
       "Kontaktirajte nas putem emaila za dodatne informacije o našim uslugama, paketima i proslavama.",
-    href: `mailto:${emailAddress}`,
+    href: contact.emailHref,
     label: "Pošaljite email Igraonici Kofer",
     action: "Napišite email",
     iconBg: "bg-[#F8E0D6]",

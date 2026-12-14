@@ -1,5 +1,7 @@
 import { Fustat, Nunito } from "next/font/google";
 import "./globals.css";
+import MobileBottomBar from "@/components/MobileBottomBar";
+import { contact, siteUrl } from "@/data/contact";
 
 const fustat = Fustat({
   subsets: ["latin", "latin-ext"],
@@ -13,8 +15,6 @@ const nunito = Nunito({
   display: "swap",
 });
 
-const siteUrl = "https://koferns.rs";
-
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -22,7 +22,7 @@ export const metadata = {
     template: "%s | Igraonica Kofer Novi Sad",
   },
   description:
-    "Igraonica i rođendaonica Kofer u Novom Sadu (Kosančić Ivana 6) – prostor za aktivnu igru, tematske žurke i nezaboravne rođendane za decu uzrasta 6+ godina.",
+    "Igraonica i rođendaonica Kofer u Novom Sadu (Kosančić Ivana 6). Prostor za aktivnu igru, tematske žurke i rođendane za decu uzrasta 6+ godina.",
   keywords: [
     "igraonica Novi Sad",
     "rođendaonica Novi Sad",
@@ -51,7 +51,7 @@ export const metadata = {
         url: "/images/kofer_home_page.jpg",
         width: 1200,
         height: 630,
-        alt: "Igraonica Kofer Novi Sad – prostor za rođendane i igru",
+        alt: "Igraonica Kofer Novi Sad, prostor za rođendane i igru",
       },
     ],
   },
@@ -71,8 +71,8 @@ const jsonLd = {
   description:
     "Dečija igraonica i rođendaonica u Novom Sadu za decu uzrasta 6+ godina.",
   url: siteUrl,
-  telephone: "+381695547039",
-  email: "igralistenovisad@gmail.com",
+  telephone: contact.mobileRaw,
+  email: contact.email,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Kosančić Ivana 6",
@@ -96,10 +96,7 @@ const jsonLd = {
       closes: "21:00",
     },
   ],
-  sameAs: [
-    "https://www.instagram.com/kofer.rodjendani/",
-    "https://www.facebook.com/igralistens/",
-  ],
+  sameAs: [contact.instagramUrl, contact.facebookUrl],
 };
 
 export default function RootLayout({ children }) {
@@ -114,6 +111,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <MobileBottomBar />
       </body>
     </html>
   );

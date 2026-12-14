@@ -7,7 +7,7 @@ import GalleryList from "./GalleryList";
 
 // SEO tagovi specijalizovani za Galeriju
 export const metadata = {
-  title: "Galerija | Igraonica Kofer Novi Sad",
+  title: "Galerija",
   description:
     "Pogledajte galeriju igraonice Kofer. Zavirite u svet dečijih rođendana, tematskih proslava, dečije igre i nezaboravnih uspomena.",
   alternates: {
@@ -63,12 +63,12 @@ export default function Galerija() {
               id="gallery-hero-title"
               className="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
             >
-              Uspomene koje se pamte
+              Fotografije iz Kofera
             </h1>
 
             <p className="mt-4 max-w-xl text-base leading-7 text-white/90 sm:text-lg">
-              Zavirite u naš svet igre, osmeha i nezaboravnih dečijih proslava.
-              Svaka fotografija krije jednu posebnu priču.
+              Pogledajte kako izgledaju rođendani, druženja i atmosfera u
+              igraonici Kofer.
             </p>
 
             <ButtonLink href="#albumi" tone="peach" className="mt-7">
@@ -88,13 +88,12 @@ export default function Galerija() {
           </p>
 
           <h2 className="text-3xl font-bold leading-tight text-[#314653] sm:text-4xl">
-            Svaka proslava ima svoju priču
+            Atmosfera sa naših proslava
           </h2>
 
           <p className="mt-5 text-base leading-7 text-[#666666] sm:text-lg sm:leading-8">
-            Od prvog osmeha do poslednjeg trenutka zabave, u Koferu nastaju
-            uspomene koje se dugo pamte. Pogledajte naše albume i upoznajte
-            atmosferu naših proslava.
+            Pogledajte naše albume i upoznajte prostor i atmosferu sa
+            rođendanskih proslava u Koferu.
           </p>
         </div>
       </section>
@@ -141,12 +140,11 @@ export default function Galerija() {
           </p>
 
           <h2 className="mt-3 text-3xl font-bold text-[#314653] sm:text-4xl">
-            Želimo da i vaša proslava bude deo naših uspomena!
+            Planirate rođendan?
           </h2>
 
           <p className="mt-4 text-base leading-7 text-[#666666] sm:text-lg">
-            Organizujte poseban dan za svoje mališane i zajedno sa nama stvorite
-            trenutke za pamćenje.
+            Javite nam se da proverimo slobodne termine i dogovorimo proslavu.
           </p>
 
           <ButtonLink href="/Kontakt" tone="peach" className="mt-7">

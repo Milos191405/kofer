@@ -5,12 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import WaveDivider from "./WaveDivider";
+import { contact } from "@/data/contact";
 import {
   FaBars,
-  FaEnvelope,
   FaInstagram,
+  FaPhoneAlt,
   FaTimes,
   FaArrowUp,
+  FaViber,
 } from "react-icons/fa";
 
 const navLinks = [
@@ -21,29 +23,59 @@ const navLinks = [
   { to: "/Kontakt", label: "Kontakt" },
 ];
 
-function ContactIcons({ onClick, className = "" }) {
+function MobileQuickIcons({ onClick, className = "" }) {
   return (
-    <div
-      className={`flex items-center justify-center gap-4 sm:gap-5 ${className}`}
-    >
-      <Link
-        href="/Kontakt"
+    <div className={`flex items-center justify-center gap-3.5 ${className}`}>
+      <a
+        href={contact.mobileHref}
         onClick={onClick}
-        aria-label="Kontakt putem emaila"
-        className="inline-flex items-center justify-center text-[#314653] transition duration-200 hover:scale-110 hover:text-[#D89681]"
+        aria-label="Pozovite Igraonicu Kofer"
+        className="inline-flex items-center justify-center p-1 text-[#C7836E] transition duration-200 hover:scale-110 hover:text-[#314653]"
       >
-        <FaEnvelope className="size-5 sm:size-[22px] lg:size-6" />
-      </Link>
+        <FaPhoneAlt className="size-5" />
+      </a>
 
       <a
-        href="https://www.instagram.com/kofer.rodjendani/"
+        href={contact.instagramUrl}
         target="_blank"
         rel="noopener noreferrer"
         onClick={onClick}
         aria-label="Instagram profil Kofer"
-        className="inline-flex items-center justify-center text-[#314653] transition duration-200 hover:scale-110 hover:text-[#D89681]"
+        className="inline-flex items-center justify-center p-1 text-[#314653] transition duration-200 hover:scale-110 hover:text-[#D89681]"
       >
-        <FaInstagram className="size-5 sm:size-[22px] lg:size-6" />
+        <FaInstagram className="size-6" />
+      </a>
+    </div>
+  );
+}
+
+function DesktopActions() {
+  return (
+    <div className="hidden shrink-0 items-center gap-3 lg:flex">
+      <a
+        href={contact.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram profil Kofer"
+        className="flex size-10 items-center justify-center rounded-full bg-[#F3EAE5] text-[#314653] transition-colors duration-200 hover:bg-[#D89681] hover:text-white"
+      >
+        <FaInstagram className="size-5" />
+      </a>
+
+      <a
+        href={contact.viberHref}
+        aria-label="Pišite nam na Viber"
+        className="flex size-10 items-center justify-center rounded-full bg-[#F3EAE5] text-[#314653] transition-colors duration-200 hover:bg-[#D89681] hover:text-white"
+      >
+        <FaViber className="size-5" />
+      </a>
+
+      <a
+        href={contact.mobileHref}
+        className="inline-flex items-center gap-2 rounded-full bg-[#D89681] px-5 py-2.5 text-base font-bold text-[#314653] shadow-xs transition-colors duration-200 hover:bg-[#314653] hover:text-white"
+      >
+        <FaPhoneAlt className="size-3.5" />
+        <span>{contact.mobileDisplay}</span>
       </a>
     </div>
   );
@@ -184,7 +216,7 @@ export default function Navbar() {
           </Link>
 
           {/* Contact icons on the right on mobile */}
-          <ContactIcons
+          <MobileQuickIcons
             onClick={closeMenu}
             className="absolute right-5 top-1/2 -translate-y-1/2 lg:hidden"
           />
@@ -213,8 +245,8 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Contact icons on desktop */}
-        <ContactIcons className="hidden lg:flex" />
+        {/* Contact actions on desktop */}
+        <DesktopActions />
 
         {/* Mobile menu */}
         <div
@@ -234,12 +266,12 @@ export default function Navbar() {
               nav ? "opacity-100 delay-100" : "opacity-0"
             }`}
           >
-            <WaveDivider fill="#E5ECE8" />
+            <WaveDivider fill="#F3EAE5" />
           </div>
 
           {/* Mobile navigation links */}
           <ul
-            className={`relative z-10 flex w-full flex-1 flex-col items-center justify-center gap-6 bg-[#E5ECE8] py-6 text-xl text-[#314653] transition-[transform,opacity] duration-500 ease-out ${
+            className={`relative z-10 flex w-full flex-1 flex-col items-center justify-center gap-6 bg-[#F3EAE5] py-6 text-xl text-[#314653] transition-[transform,opacity] duration-500 ease-out ${
               nav ?
                 "translate-y-0 opacity-100 delay-100"
               : "-translate-y-4 opacity-0"
@@ -257,7 +289,7 @@ export default function Navbar() {
                     tabIndex={nav ? 0 : -1}
                     className={`inline-block rounded-full px-6 py-1.5 transition-colors duration-200 hover:text-[#D89681] ${
                       isActive ?
-                        "bg-white/80 font-semibold text-[#D89681] shadow-xs"
+                        "bg-white font-semibold text-[#C7836E] shadow-xs"
                       : ""
                     }`}
                   >
@@ -273,7 +305,7 @@ export default function Navbar() {
             aria-hidden="true"
             className="relative h-[45px] w-full shrink-0 bg-background-secondary"
           >
-            <WaveDivider fill="#E5ECE8" flipY />
+            <WaveDivider fill="#F3EAE5" flipY />
           </div>
 
           {/* Mobile call to action */}
@@ -284,18 +316,30 @@ export default function Navbar() {
               : "translate-y-3 opacity-0"
             }`}
           >
-            <div className="bg-background-secondary px-6 pb-8 pt-2">
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#C7836E]">
-                Poseban dan počinje ovde
+            <div className="space-y-3 bg-background-secondary px-6 pb-8 pt-2">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C7836E]">
+                {contact.workingHours}
               </p>
-              <Link
-                href="/Kontakt"
-                onClick={closeMenu}
-                tabIndex={nav ? 0 : -1}
-                className="mt-3 inline-flex items-center justify-center rounded-full bg-[#314653] px-7 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#D89681]"
-              >
-                Zakažite proslavu
-              </Link>
+              <div className="mx-auto grid max-w-sm grid-cols-2 gap-3">
+                <a
+                  href={contact.mobileHref}
+                  onClick={closeMenu}
+                  tabIndex={nav ? 0 : -1}
+                  className="flex items-center justify-center gap-2 rounded-full bg-[#D89681] px-4 py-3 text-sm font-bold text-[#314653] transition-colors hover:bg-[#314653] hover:text-white"
+                >
+                  <FaPhoneAlt className="text-xs" />
+                  <span>Pozovite</span>
+                </a>
+                <a
+                  href={contact.viberHref}
+                  onClick={closeMenu}
+                  tabIndex={nav ? 0 : -1}
+                  className="flex items-center justify-center gap-2 rounded-full border-2 border-[#314653]/20 bg-white px-4 py-3 text-sm font-bold text-[#314653] transition-colors hover:bg-[#F3EAE5]"
+                >
+                  <FaViber className="text-base" />
+                  <span>Viber</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -308,7 +352,7 @@ export default function Navbar() {
         aria-label="Vrati se na vrh stranice"
         aria-hidden={!showScrollToTop}
         tabIndex={showScrollToTop ? 0 : -1}
-        className={`group fixed bottom-5 right-5 z-40 rounded-full bg-[#314653] p-3 text-[#FFF8F0] shadow-lg transition-all duration-200 hover:bg-[#D89681] ${
+        className={`group fixed bottom-5 right-5 z-40 hidden rounded-full bg-[#314653] p-3 text-[#FFF8F0] shadow-lg transition-all duration-200 hover:bg-[#D89681] md:flex ${
           showScrollToTop ?
             "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-2 opacity-0"

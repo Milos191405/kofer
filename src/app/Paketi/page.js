@@ -7,7 +7,7 @@ import { FaBirthdayCake, FaHeart } from "react-icons/fa";
 import { GiPartyPopper } from "react-icons/gi";
 
 export const metadata = {
-  title: "Paketi | Igraonica Kofer – Dečiji rođendani",
+  title: "Paketi",
   description:
     "Pogledajte rođendanske pakete, tematske proslave i posebne ponude igraonice Kofer u Novom Sadu.",
   alternates: {
@@ -27,7 +27,7 @@ const packages = [
     number: "02",
     title: "Tematske proslave",
     description:
-      "Proslave ispunjene maštom, omiljenim motivima i posebnim detaljima koji svaki rođendan pretvaraju u jedinstvenu avanturu.",
+      "Rođendani sa temom koju slavljenik voli, od društvenih igara do muzičkih žurki.",
     Icon: GiPartyPopper,
   },
   {
@@ -73,13 +73,12 @@ export default function Paketi() {
               id="packages-hero-title"
               className="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
             >
-              Pronađite savršen paket za vašu proslavu
+              Rođendanski paketi i proslave
             </h1>
 
             <p className="mt-4 max-w-xl text-base leading-7 text-white/90 sm:text-lg">
-              Pogledajte naše pakete i izaberite onaj koji najviše odgovara
-              vašim željama. Mi ćemo se pobrinuti da vaš mališan doživi rođendan
-              za pamćenje!
+              Pogledajte naše opcije za proslavu rođendana i javite nam se da
+              dogovorimo termin.
             </p>
 
             <ButtonLink href="#paketi" tone="peach" className="mt-7">
@@ -103,10 +102,9 @@ export default function Paketi() {
           </h2>
 
           <p className="mt-5 text-base leading-7 text-[#666666] sm:text-lg sm:leading-8">
-            Svaka proslava je drugačija, baš kao i želje naših mališana. Zato
-            smo pripremili različite mogućnosti kako biste lakše pronašli ono
-            što vam najviše odgovara. Istražite našu ponudu i odaberite paket za
-            nezaboravno druženje, igru i slavlje.
+            Svaka proslava je drugačija, pa pakete prilagođavamo uzrastu i
+            željama slavljenika. Pogledajte opcije ispod i javite nam se za
+            detalje.
           </p>
         </div>
       </section>
@@ -125,7 +123,7 @@ export default function Paketi() {
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
             <p className="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-[#D89681]">
-              Izaberite svoju avanturu
+              Naša ponuda
             </p>
 
             <h2
@@ -176,6 +174,11 @@ export default function Paketi() {
         </div>
       </section>
 
+      {/* Wave transition */}
+      <div className="relative h-[45px] bg-[#F3EAE5] sm:h-[70px] lg:h-[90px]">
+        <WaveDivider fill="#f8f8f8" />
+      </div>
+
       {/* Gallery image section */}
       <section className="bg-background-secondary px-5 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
@@ -195,7 +198,7 @@ export default function Paketi() {
             </p>
 
             <h2 className="mt-3 text-3xl font-bold leading-tight text-[#314653] sm:text-4xl">
-              Vi birate paket, mi stvaramo uspomene
+              Jednostavan dogovor oko proslave
             </h2>
 
             <p className="mt-5 text-base leading-7 text-[#666666] sm:text-lg sm:leading-8">
@@ -231,7 +234,7 @@ export default function Paketi() {
             id="packages-contact-title"
             className="mt-3 text-3xl font-bold text-[#314653] sm:text-4xl"
           >
-            Pripremimo zajedno nezaboravnu proslavu!
+            Želite da proverite slobodan termin?
           </h2>
 
           <p className="mt-4 text-base leading-7 text-[#666666] sm:text-lg">

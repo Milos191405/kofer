@@ -16,7 +16,7 @@ export const galleryAlbums = [
     slug: "deciji-rodjendani",
     title: "Dečiji rođendani",
     description:
-      "Rođendani ispunjeni osmesima, igrom i nezaboravnim trenucima.",
+      "Fotografije sa rođendanskih proslava u igraonici Kofer.",
     cover: "/images/galerija/rodjendani/mobilni.jpg",
     images: repeatImages("rodjendani"),
   },
@@ -32,7 +32,7 @@ export const galleryAlbums = [
     slug: "igraonica",
     title: "Naša igraonica",
     description:
-      "Upoznajte prostor u kojem mališani istražuju, igraju se i druže.",
+      "Prostor za igru i druženje dece od 6+ godina.",
     cover: "/images/galerija/igraonica/mobilni.jpg",
     images: repeatImages("igraonica"),
   },
@@ -40,7 +40,7 @@ export const galleryAlbums = [
     slug: "dekoracija-i-detalji",
     title: "Dekoracija i detalji",
     description:
-      "Male stvari koje prave veliku razliku i daju poseban pečat svakoj proslavi.",
+      "Dekoracija prostora i detalji sa tematskih rođendana.",
     cover: "/images/galerija/dekoracija/mobilni.jpg",
     images: repeatImages("dekoracija"),
   },
